@@ -1,0 +1,318 @@
+/* ============================================================
+   Горизонт — общая стилистика (перенос из index.html / desktop.html)
+   Мобильный подход first; контрольные ширины 320–1440.
+   Палитра-кодировка баз (ТЗ v1.0, раздел 6):
+   мастерская — жёлтый, гостиница — синий + янтарный.
+   ============================================================ */
+
+:root {
+  --ink: #112633;          /* основной текст / графит */
+  --paper: #F5F5EF;        /* светлая подложка */
+  --card: #FFFFFF;         /* поверхность контента */
+  --line: #D8D8CF;
+  --muted: #5A6B75;
+  --accent-w: #F8C843;     /* жёлтый мастерской */
+  --accent-h: #183E53;     /* синий гостиницы */
+  --accent-a: #F0A51A;     /* янтарный гостиницы */
+  --radius: 12px;
+  --dock-h: 74px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent-h);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--card); color: var(--ink);
+  padding: 10px 16px; z-index: 100; border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- шапка ---------- */
+
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.site-header__inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.site-header__brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-weight: 800; font-size: 17px; text-decoration: none;
+}
+.brand-mark { width: 26px; height: 26px; flex: none; }
+.site-header__nav {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-size: 14px;
+}
+.site-header__nav a { text-decoration: none; }
+.site-header__switch { color: var(--accent-h); text-decoration: underline; text-underline-offset: 3px; }
+.site-header__contacts { color: var(--ink); }
+
+.site-main { display: block; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 20px 16px 56px; }
+body.has-dock .page { padding-bottom: calc(var(--dock-h) + 32px + env(safe-area-inset-bottom, 0px)); }
+
+.section-title {
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 0 0 12px;
+}
+
+/* ---------- главная: витрина ---------- */
+
+.home-intro { padding: 8px 0 4px; }
+.home-intro__title { font-size: 30px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; }
+.home-intro__text { color: var(--muted); margin-top: 8px; max-width: 60ch; }
+
+.branch-cards { list-style: none; display: grid; gap: 14px; margin-top: 16px; }
+.branch-cards__item { display: block; }
+
+.branch-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 16px 14px;
+  display: flex; flex-direction: column;
+  text-decoration: none;
+  position: relative;
+}
+.branch-card--workshop { border-top: 6px solid var(--accent-w); }
+.branch-card--hotel { border-top: 6px solid var(--accent-h); }
+
+.branch-card__tag {
+  align-self: flex-start;
+  font-size: 12.5px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.branch-card--workshop .branch-card__tag { background: var(--accent-w); color: var(--ink); }
+.branch-card--hotel .branch-card__tag { background: var(--accent-h); color: #fff; }
+
+.branch-card__title { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.branch-card__title a { text-decoration: none; color: inherit; }
+.branch-card__caption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.branch-card__address { font-size: 13px; margin-top: 10px; }
+
+.branch-card__services { list-style: none; margin-top: 14px; flex: 1; }
+.branch-card__services li { border-top: 1px solid var(--line); }
+.branch-card__service {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 2px; text-decoration: none; font-weight: 600; font-size: 15.5px; min-height: 48px;
+}
+.branch-card__service::after {
+  content: ""; width: 8px; height: 8px; border-radius: 2px; flex: none;
+}
+.branch-card--workshop .branch-card__service::after { background: var(--accent-w); }
+.branch-card--hotel .branch-card__service::after { background: var(--accent-a); }
+
+.branch-card__more {
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; font-size: 14px;
+}
+.branch-card__contacts { color: var(--accent-h); text-decoration: underline; text-underline-offset: 3px; }
+.branch-card__open { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- QR-экран выбора ---------- */
+
+.page--qr { padding-top: 12px; }
+.branch-cards--choose { margin-top: 12px; gap: 12px; }
+.branch-card--whole { min-height: 132px; }
+.qr-footnote { font-size: 12.5px; color: var(--muted); margin-top: 14px; max-width: 48ch; }
+
+/* ---------- направление ---------- */
+
+.branch__heading { font-size: 30px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; }
+.branch__summary { color: var(--muted); margin-top: 10px; max-width: 60ch; }
+
+.branch__place {
+  margin-top: 16px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px;
+}
+.branch__address { font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.branch__address::before {
+  content: ""; width: 10px; height: 10px; border-radius: 3px; flex: none;
+}
+.branch--workshop .branch__address::before { background: var(--accent-w); }
+.branch--hotel .branch__address::before { background: var(--accent-a); }
+
+/* кнопки у адреса: на мобильных скрыты, их несёт нижняя панель */
+.branch-actions { display: none; }
+.branch__contacts-link { font-size: 14px; margin-top: 10px; }
+.branch__contacts-link a { color: var(--accent-h); text-decoration: underline; text-underline-offset: 3px; }
+
+.branch__services { margin-top: 26px; }
+
+/* ---------- список услуг ---------- */
+
+.service-list { list-style: none; display: grid; gap: 8px; }
+.service-list__link {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 13px 14px; min-height: 52px; text-decoration: none;
+}
+.service-list__name { font-size: 16px; font-weight: 600; }
+.service-list__lead {
+  display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px;
+}
+.service-list__chev { margin-left: auto; flex: none; width: 18px; height: 18px; color: var(--muted); }
+.service-list--workshop .service-list__link:hover,
+.service-list--workshop .service-list__link:focus-visible { border-color: var(--accent-w); }
+.service-list--hotel .service-list__link:hover,
+.service-list--hotel .service-list__link:focus-visible { border-color: var(--accent-h); }
+
+/* ---------- блок контактов ---------- */
+
+.branch-contacts {
+  margin-top: 26px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 18px;
+}
+.branch-contacts h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.branch-contacts__address { font-size: 15px; }
+.branch-contacts__phone { font-size: 19px; font-weight: 700; margin-top: 6px; }
+.branch-contacts__phone a { color: inherit; text-decoration: none; }
+.branch-contacts__note { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.branch-contacts__hours { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.branch-contacts__more { margin-top: 12px; font-size: 14px; }
+.branch-contacts__more a { color: var(--accent-h); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- страница услуги ---------- */
+
+.breadcrumbs { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.breadcrumbs a { color: var(--accent-h); text-decoration: none; }
+
+.service__title { font-size: 29px; line-height: 1.14; font-weight: 800; letter-spacing: -0.01em; }
+.service__lead { color: var(--muted); font-size: 16.5px; margin-top: 10px; max-width: 60ch; }
+.service__description { margin-top: 16px; max-width: 70ch; }
+
+.estimate-card {
+  margin-top: 20px; background: var(--card); border: 1px dashed #B9B9AC;
+  border-radius: var(--radius); padding: 15px; font-size: 14.5px;
+}
+.estimate-card h2 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+
+.service__side-col .branch-contacts { margin-top: 16px; }
+.service__more { margin-top: 26px; }
+
+/* ---------- контакты ---------- */
+
+.contacts__title { font-size: 28px; line-height: 1.15; font-weight: 800; margin-top: 6px; }
+.contacts__card {
+  margin-top: 16px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 18px; max-width: 560px;
+}
+.contacts__address { font-size: 16px; font-weight: 600; }
+.contacts__phone { font-size: 22px; font-weight: 700; margin-top: 8px; }
+.contacts__phone a { color: inherit; text-decoration: none; }
+.contacts__note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.contacts__hours { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.contacts__route { margin-top: 14px; }
+.contacts__back { margin-top: 14px; font-size: 14px; }
+.contacts__back a { color: var(--accent-h); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- кнопки ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 50px; padding: 0 20px; border-radius: var(--radius);
+  font-size: 16px; font-weight: 600; text-decoration: none;
+}
+.btn__icon { width: 19px; height: 19px; flex: none; }
+.btn--call-workshop { background: var(--accent-w); color: var(--ink); }
+.btn--ghost { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+
+/* ---------- нижняя панель действий (мобильные) ---------- */
+
+.action-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; gap: 8px;
+  background: var(--card); border-top: 1px solid var(--line);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.action-dock__btn {
+  flex: 1; min-height: 50px; border-radius: var(--radius);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 12.5px; font-weight: 600; text-decoration: none;
+}
+.action-dock--single .action-dock__btn { flex: 1; font-size: 14px; }
+.action-dock__icon { width: 20px; height: 20px; }
+.action-dock--workshop .action-dock__btn { background: #FDF3D5; color: var(--ink); }
+.action-dock--workshop .action-dock__call { background: var(--accent-w); }
+.action-dock--hotel .action-dock__btn { background: #E4EBF0; color: var(--accent-h); }
+.action-dock--hotel .action-dock__contacts { background: var(--accent-h); color: #fff; }
+
+/* ============================================================
+   Широкие экраны
+   ============================================================ */
+
+@media (min-width: 640px) {
+  .branch-cards { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .branch-cards--choose { gap: 14px; }
+  .home-intro__title { font-size: 36px; }
+  .page { padding: 28px 24px 64px; }
+}
+
+@media (min-width: 900px) {
+  .site-header__inner { padding: 16px 32px; }
+  .site-header__brand { font-size: 19px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .site-header__nav { font-size: 15px; gap: 22px; }
+
+  .page { padding: 40px 32px 80px; }
+  body.has-dock .page { padding-bottom: 80px; }
+
+  /* панель — только мобильная; действия переезжают к адресу */
+  .action-dock { display: none; }
+  .branch__place {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+    padding: 14px 16px;
+  }
+  .branch-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .branch__contacts-link { margin-top: 0; margin-left: auto; }
+
+  .branch__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; align-items: start; }
+  .branch__heading { font-size: 40px; }
+  .branch__services { margin-top: 36px; }
+  .service-list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .service-list__link { min-height: 96px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding: 16px; }
+  .service-list__chev { display: none; }
+
+  .service__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+  .service__title { font-size: 38px; }
+  .estimate-card { margin-top: 0; }
+  .service__side-col .branch-contacts { margin-top: 16px; }
+}
+
+@media (min-width: 1366px) {
+  .home-intro__title { font-size: 44px; }
+  .branch-card { padding: 24px 24px 18px; }
+  .branch-card__title { font-size: 25px; }
+  .branch-card__service { font-size: 16px; }
+}
+
+/* уважение к настройкам движения/контраста не требуется: анимаций нет */
+@media print {
+  .action-dock, .site-header { display: none; }
+}

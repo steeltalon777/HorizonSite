@@ -8,44 +8,57 @@
   {% endif %}
 {% endblock %}
 
+{% block header_label %} · {{ branch.title }}{% endblock %}
+
 {% block header_extra %}
-  <a class="site-header__switch" href="{{ branch.get_absolute_url }}">В раздел «{{ branch.title }}»</a>
+  <a class="site-header__switch" href="{% url 'website:home' %}">Сменить раздел</a>
+  <a class="site-header__contacts" href="{% url 'website:contacts' branch.code %}">Контакты</a>
 {% endblock %}
 
+{% block body_class %}has-dock{% endblock %}
+
 {% block content %}
-  <article class="service">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a href="{% url 'website:home' %}">Горизонт</a>
-      <span aria-hidden="true">/</span>
-      <a href="{{ branch.get_absolute_url }}">{{ branch.title }}</a>
-      <span aria-hidden="true">/</span>
-      <span>{{ service.title }}</span>
-    </nav>
+<div class="page page--service service service--{{ branch.code }}">
 
-    <h1 class="service__title">{{ service.title }}</h1>
+  <div class="service__head">
+    <div class="service__main-col">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="{% url 'website:home' %}">Горизонт</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ branch.get_absolute_url }}">{{ branch.title }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ service.title }}</span>
+      </nav>
 
-    {% if service.lead %}
-      <p class="service__lead">{{ service.lead }}</p>
-    {% endif %}
+      <h1 class="service__title">{{ service.title }}</h1>
 
-    {% if service.description %}
-      <div class="service__description">{{ service.description|linebreaks }}</div>
-    {% endif %}
+      {% if service.lead %}
+        <p class="service__lead">{{ service.lead }}</p>
+      {% endif %}
 
-    {% if service.estimate_notes %}
-      <section class="service__estimate" aria-labelledby="service-estimate-title">
-        <h2 id="service-estimate-title">Что подготовить для согласования</h2>
-        <p>{{ service.estimate_notes|linebreaksbr }}</p>
-      </section>
-    {% endif %}
+      {% if service.description %}
+        <div class="service__description">{{ service.description|linebreaks }}</div>
+      {% endif %}
+    </div>
 
-    {% include "website/partials/branch_actions.html" %}
+    <div class="service__side-col">
+      {% if service.estimate_notes %}
+        <section class="service__estimate estimate-card" aria-labelledby="service-estimate-title">
+          <h2 id="service-estimate-title">Что подготовить для согласования</h2>
+          <p>{{ service.estimate_notes|linebreaksbr }}</p>
+        </section>
+      {% endif %}
 
-    <section class="service__more" aria-labelledby="service-more-title">
-      <h2 id="service-more-title">Другие услуги раздела</h2>
-      {% include "website/partials/service_list.html" %}
-    </section>
+      {% include "website/partials/branch_contacts.html" %}
+    </div>
+  </div>
 
-    {% include "website/partials/branch_contacts.html" %}
-  </article>
+  <section class="service__more" aria-labelledby="service-more-title">
+    <h2 class="section-title" id="service-more-title">Другие услуги раздела</h2>
+    {% include "website/partials/service_list.html" %}
+  </section>
+
+</div>
+
+{% include "website/partials/action_dock.html" %}
 {% endblock %}

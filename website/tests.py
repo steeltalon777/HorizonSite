@@ -240,3 +240,114 @@ class RobotsAndSitemapTests(TestCase):
         self.assertIn(
             "Sitemap: http://192.168.1.225/sitemap.xml", body
         )
+
+class HomeShowcaseTests(TestCase):
+    """Обычная витрина на '/' без QR-метки."""
+
+    def test_home_lists_services_of_both_branches_as_direct_links(self):
+        response = self.client.get(reverse("website:home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'href="/workshop/machining/"')
+        self.assertContains(response, 'href="/workshop/truck-tires/"')
+        self.assertContains(response, 'href="/hotel/rooms/"')
+        self.assertContains(response, 'href="/hotel/truck-parking/"')
+        # черновик не попадает в витрину
+        self.assertNotContains(response, "/workshop/surface-grinding/")
+
+    def test_home_shows_each_address_once_and_contacts_links(self):
+        response = self.client.get("/")
+        body = response.content.decode("utf-8")
+        self.assertEqual(body.count("Набережная, 40"), 1)
+        self.assertEqual(body.count("Угданский проезд, 76"), 1)
+        self.assertContains(response, 'href="/workshop/contacts/"')
+        self.assertContains(response, 'href="/hotel/contacts/"')
+
+    def test_home_has_no_photo_placeholders_by_default(self):
+        response = self.client.get("/")
+        self.assertNotContains(response, "<img")
+
+
+class QrEntryTests(TestCase):
+    """Компактный экран выбора для зарегистрированных QR-входов."""
+
+    def test_known_legacy_qr_campaign_shows_choose_screen(self):
+        response = self.client.get(
+            "/",
+            {
+                "utm_source": "qr",
+                "utm_medium": "offline",
+                "utm_campaign": "qr_legacy_shared",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-qr-campaign="qr_legacy_shared"')
+        self.assertContains(response, 'href="/workshop/"')
+        self.assertContains(response, 'href="/hotel/"')
+        self.assertContains(response, "Набережная, 40")
+        self.assertContains(response, "Угданский проезд, 76")
+        # компактный экран не показывает список услуг витрины
+        self.assertNotContains(response, "/workshop/machining/")
+        # и не содержит общего телефона
+        self.assertNotContains(response, "tel:")
+
+    def test_known_roadside_qr_campaign_shows_choose_screen(self):
+        response = self.client.get(
+            "/",
+            {
+                "utm_source": "qr",
+                "utm_medium": "offline",
+                "utm_campaign": "qr_base2_roadside",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-qr-campaign="qr_base2_roadside"')
+
+    def test_unknown_campaign_falls_back_to_showcase(self):
+        response = self.client.get(
+            "/",
+            {
+                "utm_source": "qr",
+                "utm_medium": "offline",
+                "utm_campaign": "some_new_banner",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "data-qr-campaign=")
+        self.assertContains(response, 'href="/workshop/machining/"')
+
+    def test_qr_source_without_offline_medium_falls_back_to_showcase(self):
+        response = self.client.get(
+            "/",
+            {
+                "utm_source": "qr",
+                "utm_medium": "banner",
+                "utm_campaign": "qr_legacy_shared",
+            },
+        )
+        self.assertNotContains(response, "data-qr-campaign=")
+
+
+class MobileDockAndNoJsTests(TestCase):
+    """Нижняя панель и запасной путь без JavaScript."""
+
+    def test_workshop_branch_has_dock_with_call_and_contacts(self):
+        response = self.client.get("/workshop/")
+        self.assertContains(response, "action-dock")
+        self.assertContains(response, 'href="tel:+79248081838"')
+        self.assertContains(response, 'href="/workshop/contacts/"')
+
+    def test_hotel_branch_dock_has_no_call_only_contacts(self):
+        response = self.client.get("/hotel/")
+        self.assertContains(response, "action-dock")
+        self.assertContains(response, "action-dock--single")
+        self.assertContains(response, 'href="/hotel/contacts/"')
+        self.assertNotContains(response, "tel:")
+        self.assertNotContains(response, "Позвонить")
+
+    def test_service_pages_include_dock_and_plain_contacts_link(self):
+        for url in ("/workshop/machining/", "/hotel/rooms/"):
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertContains(response, "action-dock")
+                self.assertContains(response, "Контакты")
+

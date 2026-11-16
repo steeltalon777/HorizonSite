@@ -1,11 +1,13 @@
-<section class="branch-contacts" aria-labelledby="branch-contacts-title">
-  <h2 id="branch-contacts-title">Контакты</h2>
-  <p class="branch-contacts__address">{{ branch.address }}</p>
+<section class="branch-contacts branch-contacts--{{ branch.code }}" aria-labelledby="branch-contacts-title">
+  <h2 id="branch-contacts-title">Контакты базы</h2>
+  <p class="branch-contacts__address">{{ branch.address }} · Чита</p>
 
   {% if branch.phone %}
     <p class="branch-contacts__phone">
       <a href="{{ branch.phone_href }}">{{ branch.phone_display }}</a>
     </p>
+  {% else %}
+    <p class="branch-contacts__note">Телефон будет опубликован после подтверждения владельцем.</p>
   {% endif %}
 
   {% if branch.working_hours %}

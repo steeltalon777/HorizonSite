@@ -1,10 +1,13 @@
-<ul class="service-list">
+<ul class="service-list service-list--{{ branch.code }}">
   {% for service in services %}
     <li class="service-list__item">
-      <a class="service-list__link" href="{{ service.get_absolute_url }}">{{ service.title }}</a>
-      {% if service.lead %}
-        <p class="service-list__lead">{{ service.lead }}</p>
-      {% endif %}
+      <a class="service-list__link" href="{{ service.get_absolute_url }}">
+        <span class="service-list__name">{{ service.title }}</span>
+        {% if service.lead %}
+          <span class="service-list__lead">{{ service.lead }}</span>
+        {% endif %}
+        <svg class="service-list__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
     </li>
   {% endfor %}
 </ul>

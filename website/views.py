@@ -1,12 +1,48 @@
+from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 
 from .models import Branch, Service
 
+# Зарегистрированные печатные QR-входы (ТЗ v1.0, раздел 7.1).
+QR_CAMPAIGNS = {"qr_legacy_shared", "qr_base2_roadside"}
+
+
+def _home_branches():
+    """Опубликованные направления с их опубликованными услугами."""
+    return Branch.objects.published().ordered().prefetch_related(
+        Prefetch(
+            "services",
+            queryset=Service.objects.published().ordered(),
+            to_attr="menu_services",
+        )
+    )
+
+
+def _qr_campaign(request) -> str:
+    """Код известной QR-кампании или пустая строка.
+
+    Компактный экран выбора показывается только для зарегистрированных
+    входов: utm_source=qr + utm_medium=offline + известная кампания.
+    """
+    if request.GET.get("utm_source") != "qr":
+        return ""
+    if request.GET.get("utm_medium") != "offline":
+        return ""
+    campaign = request.GET.get("utm_campaign", "")
+    return campaign if campaign in QR_CAMPAIGNS else ""
+
 
 def home(request):
-    branches = Branch.objects.published().ordered()
+    branches = _home_branches()
+    campaign = _qr_campaign(request)
+    if campaign:
+        return render(
+            request,
+            "website/home_qr.html",
+            {"branches": branches, "qr_campaign": campaign},
+        )
     return render(request, "website/home.html", {"branches": branches})
 
 

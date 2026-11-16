@@ -1,21 +1,49 @@
 {% extends "website/base.html" %}
 
-{% block title %}Горизонт — выберите направление{% endblock %}
+{% block title %}Горизонт — токарные и фрезерные работы, шиномонтаж, гостиница и стоянка в Чите{% endblock %}
+
+{% block meta %}
+  <meta name="description" content="Две базы в Чите: мастерская и шиномонтаж на Набережной, 40; гостиница, баня и стоянка грузовиков на Угданском проезде, 76.">
+{% endblock %}
 
 {% block content %}
-  <h1>Чем можем помочь?</h1>
+<div class="page page--home">
 
-  <ul class="branch-cards">
+  <section class="home-intro">
+    <h1 class="home-intro__title">Чем можем помочь?</h1>
+    <p class="home-intro__text">Две базы в Чите. У каждой — свои услуги, контакты и въезд.</p>
+  </section>
+
+  <div class="branch-cards">
     {% for branch in branches %}
-      <li class="branch-cards__item">
-        <a class="branch-card" href="{{ branch.get_absolute_url }}">
-          <h2 class="branch-card__title">{{ branch.title }}</h2>
+      <section class="branch-card branch-card--{{ branch.code }}" aria-labelledby="branch-card-{{ branch.code }}-title">
+        <div class="branch-card__head">
+          <p class="branch-card__tag">{{ branch.address }} · Чита</p>
+          <h2 class="branch-card__title" id="branch-card-{{ branch.code }}-title">
+            <a class="branch-card__link" href="{{ branch.get_absolute_url }}">{{ branch.title }}</a>
+          </h2>
           {% if branch.card_caption %}
             <p class="branch-card__caption">{{ branch.card_caption }}</p>
           {% endif %}
-          <p class="branch-card__address">{{ branch.address }}</p>
-        </a>
-      </li>
+        </div>
+
+        {% if branch.menu_services %}
+          <ul class="branch-card__services">
+            {% for service in branch.menu_services %}
+              <li>
+                <a class="branch-card__service" href="{{ service.get_absolute_url }}">{{ service.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <p class="branch-card__more">
+          <a class="branch-card__contacts" href="{% url 'website:contacts' branch.code %}">Контакты базы</a>
+          <a class="branch-card__open" href="{{ branch.get_absolute_url }}">Открыть раздел</a>
+        </p>
+      </section>
     {% endfor %}
-  </ul>
+  </div>
+
+</div>
 {% endblock %}

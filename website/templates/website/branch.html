@@ -8,27 +8,44 @@
   {% endif %}
 {% endblock %}
 
+{% block header_label %} · {{ branch.title }}{% endblock %}
+
 {% block header_extra %}
   <a class="site-header__switch" href="{% url 'website:home' %}">Сменить раздел</a>
+  <a class="site-header__contacts" href="{% url 'website:contacts' branch.code %}">Контакты</a>
 {% endblock %}
 
+{% block body_class %}has-dock{% endblock %}
+
 {% block content %}
-  <article class="branch">
-    <h1 class="branch__heading">{{ branch.heading }}</h1>
+<div class="page page--branch branch branch--{{ branch.code }}">
 
-    {% if branch.summary %}
-      <p class="branch__summary">{{ branch.summary }}</p>
-    {% endif %}
+  <div class="branch__head">
+    <div class="branch__lead-col">
+      <h1 class="branch__heading">{{ branch.heading }}</h1>
 
-    <p class="branch__address">{{ branch.address }}</p>
+      {% if branch.summary %}
+        <p class="branch__summary">{{ branch.summary }}</p>
+      {% endif %}
 
-    {% include "website/partials/branch_actions.html" %}
+      <div class="branch__place">
+        <p class="branch__address">{{ branch.address }} · Чита</p>
+        {% include "website/partials/branch_actions.html" %}
+        <p class="branch__contacts-link">
+          <a href="{% url 'website:contacts' branch.code %}">Контакты базы</a>
+        </p>
+      </div>
+    </div>
+  </div>
 
-    <section class="branch__services" aria-labelledby="branch-services-title">
-      <h2 id="branch-services-title">Услуги</h2>
-      {% include "website/partials/service_list.html" %}
-    </section>
+  <section class="branch__services" aria-labelledby="branch-services-title">
+    <h2 class="section-title" id="branch-services-title">Услуги</h2>
+    {% include "website/partials/service_list.html" %}
+  </section>
 
-    {% include "website/partials/branch_contacts.html" %}
-  </article>
+  {% include "website/partials/branch_contacts.html" %}
+
+</div>
+
+{% include "website/partials/action_dock.html" %}
 {% endblock %}

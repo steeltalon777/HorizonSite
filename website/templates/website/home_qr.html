@@ -1,0 +1,32 @@
+{% extends "website/base.html" %}
+
+{% block title %}Горизонт — выберите базу{% endblock %}
+
+{% block body_class %}page-qr{% endblock %}
+
+{% block content %}
+<div class="page page--qr" data-qr-campaign="{{ qr_campaign }}">
+
+  <section class="home-intro home-intro--qr">
+    <h1 class="home-intro__title">Чем можем помочь?</h1>
+    <p class="home-intro__text">Вы пришли по QR-коду. Выберите базу — у каждой свои контакты и въезд.</p>
+  </section>
+
+  <ul class="branch-cards branch-cards--choose">
+    {% for branch in branches %}
+      <li class="branch-cards__item">
+        <a class="branch-card branch-card--{{ branch.code }} branch-card--whole" href="{{ branch.get_absolute_url }}">
+          <p class="branch-card__tag">{{ branch.address }} · Чита</p>
+          <h2 class="branch-card__title">{{ branch.title }}</h2>
+          {% if branch.card_caption %}
+            <p class="branch-card__caption">{{ branch.card_caption }}</p>
+          {% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p class="qr-footnote">Общего телефона у двух баз нет — контакты показываются внутри выбранного раздела.</p>
+
+</div>
+{% endblock %}

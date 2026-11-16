@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="ru">
 <head>
@@ -5,15 +6,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Горизонт{% endblock %}</title>
   {% block meta %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'website/css/site.css' %}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
   <header class="site-header">
-    <a class="site-header__brand" href="{% url 'website:home' %}">Горизонт</a>
-    {% block header_extra %}{% endblock %}
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="{% url 'website:home' %}">
+        <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+          <rect width="26" height="26" rx="6" fill="#112633"/>
+          <path d="M5 17 L11 9 L15 13 L21 6" stroke="#F8C843" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="21" cy="6" r="2" fill="#F0A51A"/>
+        </svg>
+        <span class="site-header__name">Горизонт{% block header_label %}{% endblock %}</span>
+      </a>
+      <nav class="site-header__nav" aria-label="Разделы">
+        {% block header_extra %}{% endblock %}
+      </nav>
+    </div>
   </header>
 
   <main class="site-main" id="main">
     {% block content %}{% endblock %}
   </main>
+
 </body>
 </html>
