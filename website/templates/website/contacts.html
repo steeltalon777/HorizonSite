@@ -1,0 +1,49 @@
+{% extends "website/base.html" %}
+
+{% block title %}Контакты — {{ branch.title }} — Горизонт{% endblock %}
+
+{% block meta %}
+  {% if branch.seo_description %}
+    <meta name="description" content="{{ branch.seo_description }}">
+  {% endif %}
+{% endblock %}
+
+{% block header_extra %}
+  <a class="site-header__switch" href="{{ branch.get_absolute_url }}">В раздел «{{ branch.title }}»</a>
+{% endblock %}
+
+{% block content %}
+  <article class="contacts">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="{% url 'website:home' %}">Горизонт</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ branch.get_absolute_url }}">{{ branch.title }}</a>
+      <span aria-hidden="true">/</span>
+      <span>Контакты</span>
+    </nav>
+
+    <h1 class="contacts__title">Контакты — {{ branch.title }}</h1>
+
+    <p class="contacts__address">{{ branch.address }}</p>
+
+    {% if branch.phone %}
+      <p class="contacts__phone">
+        <a href="{{ branch.phone_href }}">{{ branch.phone_display }}</a>
+      </p>
+    {% endif %}
+
+    {% if branch.working_hours %}
+      <p class="contacts__hours">{{ branch.working_hours }}</p>
+    {% endif %}
+
+    {% if branch.route_url %}
+      <p class="contacts__route">
+        <a href="{{ branch.route_url }}" rel="noopener">Как проехать</a>
+      </p>
+    {% endif %}
+
+    <p class="contacts__back">
+      <a href="{{ branch.get_absolute_url }}">Вернуться в раздел «{{ branch.title }}»</a>
+    </p>
+  </article>
+{% endblock %}

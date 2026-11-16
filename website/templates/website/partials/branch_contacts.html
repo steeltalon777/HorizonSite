@@ -1,0 +1,18 @@
+<section class="branch-contacts" aria-labelledby="branch-contacts-title">
+  <h2 id="branch-contacts-title">Контакты</h2>
+  <p class="branch-contacts__address">{{ branch.address }}</p>
+
+  {% if branch.phone %}
+    <p class="branch-contacts__phone">
+      <a href="{{ branch.phone_href }}">{{ branch.phone_display }}</a>
+    </p>
+  {% endif %}
+
+  {% if branch.working_hours %}
+    <p class="branch-contacts__hours">{{ branch.working_hours }}</p>
+  {% endif %}
+
+  <p class="branch-contacts__more">
+    <a href="{% url 'website:contacts' branch.code %}">Открыть страницу контактов</a>
+  </p>
+</section>

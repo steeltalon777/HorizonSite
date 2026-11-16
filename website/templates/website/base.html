@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Горизонт{% endblock %}</title>
+  {% block meta %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-header__brand" href="{% url 'website:home' %}">Горизонт</a>
+    {% block header_extra %}{% endblock %}
+  </header>
+
+  <main class="site-main" id="main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

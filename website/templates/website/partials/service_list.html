@@ -1,0 +1,10 @@
+<ul class="service-list">
+  {% for service in services %}
+    <li class="service-list__item">
+      <a class="service-list__link" href="{{ service.get_absolute_url }}">{{ service.title }}</a>
+      {% if service.lead %}
+        <p class="service-list__lead">{{ service.lead }}</p>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

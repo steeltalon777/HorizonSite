@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    container_name: horizon_web
+    restart: unless-stopped
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-dev-container-insecure-key-change-me}"
+      DJANGO_ALLOWED_HOSTS: "192.168.1.225,localhost,127.0.0.1"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "http://192.168.1.225:8088"
+      SQLITE_NAME: "data/db.sqlite3"
+      TZ: "Asia/Chita"
+      # DJANGO_SUPERUSER_USERNAME: "admin"
+      # DJANGO_SUPERUSER_PASSWORD: "change-me"
+      # DJANGO_SUPERUSER_EMAIL: "admin@example.com"
+    ports:
+      - "8088:8000"
+    volumes:
+      - horizon-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3).read(64)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  horizon-data:

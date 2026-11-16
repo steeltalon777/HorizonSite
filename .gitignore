@@ -1,0 +1,24 @@
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Окружение и секреты
+.env
+.env.*
+!.env.example
+
+# Локальные данные
+db.sqlite3
+db.sqlite3-journal
+data/
+media/
+staticfiles/
+
+# Редакторы / ОС
+.idea/
+.vscode/
+.DS_Store

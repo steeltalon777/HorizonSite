@@ -1,0 +1,34 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ branch.seo_title|default:branch.title }}{% endblock %}
+
+{% block meta %}
+  {% if branch.seo_description %}
+    <meta name="description" content="{{ branch.seo_description }}">
+  {% endif %}
+{% endblock %}
+
+{% block header_extra %}
+  <a class="site-header__switch" href="{% url 'website:home' %}">Сменить раздел</a>
+{% endblock %}
+
+{% block content %}
+  <article class="branch">
+    <h1 class="branch__heading">{{ branch.heading }}</h1>
+
+    {% if branch.summary %}
+      <p class="branch__summary">{{ branch.summary }}</p>
+    {% endif %}
+
+    <p class="branch__address">{{ branch.address }}</p>
+
+    {% include "website/partials/branch_actions.html" %}
+
+    <section class="branch__services" aria-labelledby="branch-services-title">
+      <h2 id="branch-services-title">Услуги</h2>
+      {% include "website/partials/service_list.html" %}
+    </section>
+
+    {% include "website/partials/branch_contacts.html" %}
+  </article>
+{% endblock %}

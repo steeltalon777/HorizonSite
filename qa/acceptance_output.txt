@@ -1,0 +1,482 @@
+==============================================================================
+Приёмка первого среза сайта «Горизонт» (DevStand)
+Рабочий каталог: /home/makc/AI_sandbox/HorizonSite
+==============================================================================
+[PASS] PRE-01               PROJECT: manage.py найден
+[PASS] PRE-02               PROJECT: django.setup() выполняется
+[PASS] PRE-07               DEPS: requirements.txt зафиксирован
+[PASS] PRE-08               DEPS: Установленные версии совпадают с requirements.txt
+[PASS] PRE-09               DEPS: Все зависимости зафиксированы точной версией
+[PASS] PRE-10               SECRETS: Файл .env отсутствует в рабочем каталоге
+[PASS] PRE-11               SECRETS: .env.example присутствует как образец
+[PASS] SEC-01               SECRETS: SECRET_KEY непустой
+[WARN] SEC-02               SECRETS: Для production SECRET_KEY берётся из окружения — DevStand использует dev-заглушку; для production задать DJANGO_SECRET_KEY
+[PASS] SEC-03               SECRETS: .gitignore исключает .env
+
+DEBUG=True, ALLOWED_HOSTS=['localhost', '127.0.0.1', '192.168.1.225']
+[PASS] PRE-03               DB: dev-БД db.sqlite3 развёрнута
+[PASS] PRE-04               DB: БД содержит таблицу django_migrations
+[PASS] PRE-05               DB: Все миграции применены
+[PASS] PRE-06               DB: Модели и миграции согласованы (makemigrations --check)
+[PASS] PRE-12               DB: Миграции приложения website лежат на диске
+[PASS] PRE-13               DB: Есть initial-миграция и миграция данных
+
+--- Страницы, запрошенные через django.test.Client ---
+  /                            status=200
+  /workshop/                   status=200
+  /hotel/                      status=200
+  /workshop/contacts/          status=200
+  /hotel/contacts/             status=200
+  /workshop/machining/         status=200
+  /workshop/boring-welding/    status=200
+  /workshop/welding/           status=200
+  /workshop/truck-tires/       status=200
+  /hotel/rooms/                status=200
+  /hotel/bath/                 status=200
+  /hotel/truck-parking/        status=200
+  /hotel/repairs/              status=200
+
+--- URL-имена ---
+[PASS] URL-01               URL: reverse website:home == /
+[PASS] URL-02               URL: reverse website:branch(workshop) == /workshop/
+[PASS] URL-03               URL: reverse website:branch(hotel) == /hotel/
+[PASS] URL-04               URL: reverse website:service(machining)
+[PASS] URL-05               URL: reverse website:service(rooms)
+[PASS] URL-06               URL: reverse website:branch по kwargs branch_code
+[PASS] URL-07               URL: reverse website:service по kwargs branch_code/service_slug
+[PASS] URL-S-workshop-machining URL: reverse услуги /workshop/machining/
+[PASS] URL-S-workshop-boring-welding URL: reverse услуги /workshop/boring-welding/
+[PASS] URL-S-workshop-welding URL: reverse услуги /workshop/welding/
+[PASS] URL-S-workshop-truck-tires URL: reverse услуги /workshop/truck-tires/
+[PASS] URL-S-hotel-rooms    URL: reverse услуги /hotel/rooms/
+[PASS] URL-S-hotel-bath     URL: reverse услуги /hotel/bath/
+[PASS] URL-S-hotel-truck-parking URL: reverse услуги /hotel/truck-parking/
+[PASS] URL-S-hotel-repairs  URL: reverse услуги /hotel/repairs/
+[PASS] URL-08               URL: resolve('/') -> website:home
+[PASS] URL-09               URL: resolve('/workshop/machining/') -> website:service
+[PASS] URL-C-workshop       URL: reverse website:contacts(workshop) == /workshop/contacts/
+[PASS] URL-C-hotel          URL: reverse website:contacts(hotel) == /hotel/contacts/
+[PASS] URL-10               URL: reverse website:robots == /robots.txt
+[PASS] URL-11               URL: reverse website:sitemap == /sitemap.xml
+[PASS] URL-R-contacts-workshop-contacts URL: resolve(/workshop/contacts/) -> contacts
+[PASS] URL-R-contacts-hotel-contacts URL: resolve(/hotel/contacts/) -> contacts
+[PASS] URL-R-robots-robots.txt URL: resolve(/robots.txt) -> robots
+[PASS] URL-R-sitemap-sitemap.xml URL: resolve(/sitemap.xml) -> sitemap
+
+--- Данные БД ---
+[PASS] DB-01                MODEL: website.Branch содержит поля контракта
+[PASS] DB-02                MODEL: website.Service содержит поля контракта
+[PASS] DB-03                MODEL: Приложение website зарегистрировано
+[PASS] DB-04                DATA: Ровно 2 направления с кодами workshop/hotel
+[PASS] DB-05-workshop       DATA: workshop: адрес «Набережная, 40»
+[PASS] DB-06-workshop       DATA: workshop: название «Мастерская и шиномонтаж»
+[PASS] DB-07-workshop       DATA: workshop: H1-заголовок «Токарные и фрезерные работы»
+[PASS] DB-08-workshop       DATA: workshop: подпись на карточке заполнена
+[PASS] DB-09-workshop       DATA: workshop: в БД нет вымышленных часов работы
+[PASS] DB-10-workshop       DATA: workshop: опубликовано
+[PASS] DB-11                DATA: workshop: телефон хранится нормализованно
+[PASS] DB-05-hotel          DATA: hotel: адрес «Угданский проезд, 76»
+[PASS] DB-06-hotel          DATA: hotel: название «Гостиница и стоянка»
+[PASS] DB-07-hotel          DATA: hotel: H1-заголовок «Отдых в пути»
+[PASS] DB-08-hotel          DATA: hotel: подпись на карточке заполнена
+[PASS] DB-09-hotel          DATA: hotel: в БД нет вымышленных часов работы
+[PASS] DB-10-hotel          DATA: hotel: опубликовано
+[PASS] DB-12                DATA: hotel: телефон не заполнен
+[PASS] DB-13                DATA: 8 опубликованных услуг
+[PASS] DB-14                DATA: Все 8 услуг принадлежат правильной базе и опубликованы
+[PASS] DB-15-workshop-machining DATA: workshop/machining: название «Токарные и фрезерные работы»
+[PASS] DB-16-workshop-machining DATA: workshop/machining: анонс/описание заполнены
+[PASS] DB-15-workshop-boring-welding DATA: workshop/boring-welding: название «Наплавка и расточка»
+[PASS] DB-16-workshop-boring-welding DATA: workshop/boring-welding: анонс/описание заполнены
+[PASS] DB-15-workshop-welding DATA: workshop/welding: название «Сварочные работы»
+[PASS] DB-16-workshop-welding DATA: workshop/welding: анонс/описание заполнены
+[PASS] DB-15-workshop-truck-tires DATA: workshop/truck-tires: название «Грузовой шиномонтаж»
+[PASS] DB-16-workshop-truck-tires DATA: workshop/truck-tires: анонс/описание заполнены
+[PASS] DB-15-hotel-rooms    DATA: hotel/rooms: название «Гостиница»
+[PASS] DB-16-hotel-rooms    DATA: hotel/rooms: анонс/описание заполнены
+[PASS] DB-15-hotel-bath     DATA: hotel/bath: название «Баня»
+[PASS] DB-16-hotel-bath     DATA: hotel/bath: анонс/описание заполнены
+[PASS] DB-15-hotel-truck-parking DATA: hotel/truck-parking: название «Стоянка грузовиков»
+[PASS] DB-16-hotel-truck-parking DATA: hotel/truck-parking: анонс/описание заполнены
+[PASS] DB-15-hotel-repairs  DATA: hotel/repairs: название «Мелкосрочный ремонт»
+[PASS] DB-16-hotel-repairs  DATA: hotel/repairs: анонс/описание заполнены
+[PASS] DB-17                DATA: Черновик workshop/surface-grinding существует
+[PASS] DB-18                DATA: Черновик называется «Плоскошлифовальные работы»
+[PASS] DB-19                DATA: Черновик привязан к workshop
+[PASS] DB-20                DATA: Лишних черновиков сверх surface-grinding нет
+[PASS] DB-21                DATA: Неподтверждённые координаты/маршрут не опубликованы
+[PASS] DB-22                DATA: SEO-title направлений заполнены
+
+--- Страницы: статусы, title, H1 ---
+[PASS] HTTP-/               HTTP: /: ответ 200
+[PASS] CT-/                 HTTP: /: Content-Type text/html
+[PASS] CHARSET-/            HTTP: /: charset=utf-8
+[PASS] TITLE-/              SEO: /: <title> заполнен
+[PASS] H1-/                 SEO: /: ровно один непустой <h1>
+[PASS] STUB-/               CONTENT: /: нет служебных заглушек
+[PASS] ROUNDCLOCK-/         CONTENT: /: нет «круглосуточно»/24/7
+[PASS] LANG-/               SEO: /: html lang=ru
+[PASS] HTTP-/workshop/      HTTP: /workshop/: ответ 200
+[PASS] CT-/workshop/        HTTP: /workshop/: Content-Type text/html
+[PASS] CHARSET-/workshop/   HTTP: /workshop/: charset=utf-8
+[PASS] TITLE-/workshop/     SEO: /workshop/: <title> заполнен
+[PASS] H1-/workshop/        SEO: /workshop/: ровно один непустой <h1>
+[PASS] STUB-/workshop/      CONTENT: /workshop/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/workshop/ CONTENT: /workshop/: нет «круглосуточно»/24/7
+[PASS] LANG-/workshop/      SEO: /workshop/: html lang=ru
+[PASS] HTTP-/hotel/         HTTP: /hotel/: ответ 200
+[PASS] CT-/hotel/           HTTP: /hotel/: Content-Type text/html
+[PASS] CHARSET-/hotel/      HTTP: /hotel/: charset=utf-8
+[PASS] TITLE-/hotel/        SEO: /hotel/: <title> заполнен
+[PASS] H1-/hotel/           SEO: /hotel/: ровно один непустой <h1>
+[PASS] STUB-/hotel/         CONTENT: /hotel/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/hotel/   CONTENT: /hotel/: нет «круглосуточно»/24/7
+[PASS] LANG-/hotel/         SEO: /hotel/: html lang=ru
+[PASS] HTTP-/workshop/contacts/ HTTP: /workshop/contacts/: ответ 200
+[PASS] CT-/workshop/contacts/ HTTP: /workshop/contacts/: Content-Type text/html
+[PASS] CHARSET-/workshop/contacts/ HTTP: /workshop/contacts/: charset=utf-8
+[PASS] TITLE-/workshop/contacts/ SEO: /workshop/contacts/: <title> заполнен
+[PASS] H1-/workshop/contacts/ SEO: /workshop/contacts/: ровно один непустой <h1>
+[PASS] STUB-/workshop/contacts/ CONTENT: /workshop/contacts/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/workshop/contacts/ CONTENT: /workshop/contacts/: нет «круглосуточно»/24/7
+[PASS] LANG-/workshop/contacts/ SEO: /workshop/contacts/: html lang=ru
+[PASS] HTTP-/hotel/contacts/ HTTP: /hotel/contacts/: ответ 200
+[PASS] CT-/hotel/contacts/  HTTP: /hotel/contacts/: Content-Type text/html
+[PASS] CHARSET-/hotel/contacts/ HTTP: /hotel/contacts/: charset=utf-8
+[PASS] TITLE-/hotel/contacts/ SEO: /hotel/contacts/: <title> заполнен
+[PASS] H1-/hotel/contacts/  SEO: /hotel/contacts/: ровно один непустой <h1>
+[PASS] STUB-/hotel/contacts/ CONTENT: /hotel/contacts/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/hotel/contacts/ CONTENT: /hotel/contacts/: нет «круглосуточно»/24/7
+[PASS] LANG-/hotel/contacts/ SEO: /hotel/contacts/: html lang=ru
+[PASS] HTTP-/workshop/machining/ HTTP: /workshop/machining/: ответ 200
+[PASS] CT-/workshop/machining/ HTTP: /workshop/machining/: Content-Type text/html
+[PASS] CHARSET-/workshop/machining/ HTTP: /workshop/machining/: charset=utf-8
+[PASS] TITLE-/workshop/machining/ SEO: /workshop/machining/: <title> заполнен
+[PASS] H1-/workshop/machining/ SEO: /workshop/machining/: ровно один непустой <h1>
+[PASS] STUB-/workshop/machining/ CONTENT: /workshop/machining/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/workshop/machining/ CONTENT: /workshop/machining/: нет «круглосуточно»/24/7
+[PASS] LANG-/workshop/machining/ SEO: /workshop/machining/: html lang=ru
+[PASS] HTTP-/workshop/boring-welding/ HTTP: /workshop/boring-welding/: ответ 200
+[PASS] CT-/workshop/boring-welding/ HTTP: /workshop/boring-welding/: Content-Type text/html
+[PASS] CHARSET-/workshop/boring-welding/ HTTP: /workshop/boring-welding/: charset=utf-8
+[PASS] TITLE-/workshop/boring-welding/ SEO: /workshop/boring-welding/: <title> заполнен
+[PASS] H1-/workshop/boring-welding/ SEO: /workshop/boring-welding/: ровно один непустой <h1>
+[PASS] STUB-/workshop/boring-welding/ CONTENT: /workshop/boring-welding/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/workshop/boring-welding/ CONTENT: /workshop/boring-welding/: нет «круглосуточно»/24/7
+[PASS] LANG-/workshop/boring-welding/ SEO: /workshop/boring-welding/: html lang=ru
+[PASS] HTTP-/workshop/welding/ HTTP: /workshop/welding/: ответ 200
+[PASS] CT-/workshop/welding/ HTTP: /workshop/welding/: Content-Type text/html
+[PASS] CHARSET-/workshop/welding/ HTTP: /workshop/welding/: charset=utf-8
+[PASS] TITLE-/workshop/welding/ SEO: /workshop/welding/: <title> заполнен
+[PASS] H1-/workshop/welding/ SEO: /workshop/welding/: ровно один непустой <h1>
+[PASS] STUB-/workshop/welding/ CONTENT: /workshop/welding/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/workshop/welding/ CONTENT: /workshop/welding/: нет «круглосуточно»/24/7
+[PASS] LANG-/workshop/welding/ SEO: /workshop/welding/: html lang=ru
+[PASS] HTTP-/workshop/truck-tires/ HTTP: /workshop/truck-tires/: ответ 200
+[PASS] CT-/workshop/truck-tires/ HTTP: /workshop/truck-tires/: Content-Type text/html
+[PASS] CHARSET-/workshop/truck-tires/ HTTP: /workshop/truck-tires/: charset=utf-8
+[PASS] TITLE-/workshop/truck-tires/ SEO: /workshop/truck-tires/: <title> заполнен
+[PASS] H1-/workshop/truck-tires/ SEO: /workshop/truck-tires/: ровно один непустой <h1>
+[PASS] STUB-/workshop/truck-tires/ CONTENT: /workshop/truck-tires/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/workshop/truck-tires/ CONTENT: /workshop/truck-tires/: нет «круглосуточно»/24/7
+[PASS] LANG-/workshop/truck-tires/ SEO: /workshop/truck-tires/: html lang=ru
+[PASS] HTTP-/hotel/rooms/   HTTP: /hotel/rooms/: ответ 200
+[PASS] CT-/hotel/rooms/     HTTP: /hotel/rooms/: Content-Type text/html
+[PASS] CHARSET-/hotel/rooms/ HTTP: /hotel/rooms/: charset=utf-8
+[PASS] TITLE-/hotel/rooms/  SEO: /hotel/rooms/: <title> заполнен
+[PASS] H1-/hotel/rooms/     SEO: /hotel/rooms/: ровно один непустой <h1>
+[PASS] STUB-/hotel/rooms/   CONTENT: /hotel/rooms/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/hotel/rooms/ CONTENT: /hotel/rooms/: нет «круглосуточно»/24/7
+[PASS] LANG-/hotel/rooms/   SEO: /hotel/rooms/: html lang=ru
+[PASS] HTTP-/hotel/bath/    HTTP: /hotel/bath/: ответ 200
+[PASS] CT-/hotel/bath/      HTTP: /hotel/bath/: Content-Type text/html
+[PASS] CHARSET-/hotel/bath/ HTTP: /hotel/bath/: charset=utf-8
+[PASS] TITLE-/hotel/bath/   SEO: /hotel/bath/: <title> заполнен
+[PASS] H1-/hotel/bath/      SEO: /hotel/bath/: ровно один непустой <h1>
+[PASS] STUB-/hotel/bath/    CONTENT: /hotel/bath/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/hotel/bath/ CONTENT: /hotel/bath/: нет «круглосуточно»/24/7
+[PASS] LANG-/hotel/bath/    SEO: /hotel/bath/: html lang=ru
+[PASS] HTTP-/hotel/truck-parking/ HTTP: /hotel/truck-parking/: ответ 200
+[PASS] CT-/hotel/truck-parking/ HTTP: /hotel/truck-parking/: Content-Type text/html
+[PASS] CHARSET-/hotel/truck-parking/ HTTP: /hotel/truck-parking/: charset=utf-8
+[PASS] TITLE-/hotel/truck-parking/ SEO: /hotel/truck-parking/: <title> заполнен
+[PASS] H1-/hotel/truck-parking/ SEO: /hotel/truck-parking/: ровно один непустой <h1>
+[PASS] STUB-/hotel/truck-parking/ CONTENT: /hotel/truck-parking/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/hotel/truck-parking/ CONTENT: /hotel/truck-parking/: нет «круглосуточно»/24/7
+[PASS] LANG-/hotel/truck-parking/ SEO: /hotel/truck-parking/: html lang=ru
+[PASS] HTTP-/hotel/repairs/ HTTP: /hotel/repairs/: ответ 200
+[PASS] CT-/hotel/repairs/   HTTP: /hotel/repairs/: Content-Type text/html
+[PASS] CHARSET-/hotel/repairs/ HTTP: /hotel/repairs/: charset=utf-8
+[PASS] TITLE-/hotel/repairs/ SEO: /hotel/repairs/: <title> заполнен
+[PASS] H1-/hotel/repairs/   SEO: /hotel/repairs/: ровно один непустой <h1>
+[PASS] STUB-/hotel/repairs/ CONTENT: /hotel/repairs/: нет служебных заглушек
+[PASS] ROUNDCLOCK-/hotel/repairs/ CONTENT: /hotel/repairs/: нет «круглосуточно»/24/7
+[PASS] LANG-/hotel/repairs/ SEO: /hotel/repairs/: html lang=ru
+[PASS] HTTP-unknown         HTTP: Неизвестный адрес отдаёт 404
+
+--- Главная ---
+[PASS] HOME-01              HOME: Главная: H1 «Чем можем помочь?»
+[PASS] HOME-02-workshop     HOME: Главная: адрес «Набережная, 40»
+[PASS] HOME-03-workshop     HOME: Главная: карточка workshop целиком является ссылкой /workshop/
+[PASS] HOME-04-workshop     HOME: Главная: ровно одна карточка-ссылка на /workshop/
+[PASS] HOME-02-hotel        HOME: Главная: адрес «Угданский проезд, 76»
+[PASS] HOME-03-hotel        HOME: Главная: карточка hotel целиком является ссылкой /hotel/
+[PASS] HOME-04-hotel        HOME: Главная: ровно одна карточка-ссылка на /hotel/
+[PASS] HOME-05              HOME: Главная: нет общего телефона (tel: и номер мастерской)
+[PASS] HOME-06              HOME: Главная: карточки ведут в оба раздела
+
+--- Страницы направлений ---
+[PASS] BR-workshop-01       BRANCH: /workshop/: H1 — заголовок направления
+[PASS] BR-workshop-02       BRANCH: /workshop/: адрес «Набережная, 40»
+[PASS] BR-workshop-03-machining BRANCH: /workshop/: ссылка на опубликованную услугу /workshop/machining/
+[PASS] BR-workshop-03-boring-welding BRANCH: /workshop/: ссылка на опубликованную услугу /workshop/boring-welding/
+[PASS] BR-workshop-03-welding BRANCH: /workshop/: ссылка на опубликованную услугу /workshop/welding/
+[PASS] BR-workshop-03-truck-tires BRANCH: /workshop/: ссылка на опубликованную услугу /workshop/truck-tires/
+[PASS] BR-workshop-04       BRANCH: /workshop/: нет адреса чужой базы
+[PASS] BR-workshop-05       BRANCH: /workshop/: ссылка «Сменить раздел» на /
+[PASS] BR-workshop-15       BRANCH: /workshop/: ссылка на страницу контактов /workshop/contacts/
+[PASS] BR-workshop-06       BRANCH: /workshop/: tel:+79248081838
+[PASS] BR-workshop-07       BRANCH: /workshop/: читаемый номер в тексте
+[PASS] BR-hotel-01          BRANCH: /hotel/: H1 — заголовок направления
+[PASS] BR-hotel-02          BRANCH: /hotel/: адрес «Угданский проезд, 76»
+[PASS] BR-hotel-03-rooms    BRANCH: /hotel/: ссылка на опубликованную услугу /hotel/rooms/
+[PASS] BR-hotel-03-bath     BRANCH: /hotel/: ссылка на опубликованную услугу /hotel/bath/
+[PASS] BR-hotel-03-truck-parking BRANCH: /hotel/: ссылка на опубликованную услугу /hotel/truck-parking/
+[PASS] BR-hotel-03-repairs  BRANCH: /hotel/: ссылка на опубликованную услугу /hotel/repairs/
+[PASS] BR-hotel-04          BRANCH: /hotel/: нет адреса чужой базы
+[PASS] BR-hotel-05          BRANCH: /hotel/: ссылка «Сменить раздел» на /
+[PASS] BR-hotel-15          BRANCH: /hotel/: ссылка на страницу контактов /hotel/contacts/
+[PASS] BR-hotel-08          BRANCH: /hotel/: нет tel: (у гостиницы нет номера)
+[PASS] BR-hotel-09          BRANCH: /hotel/: нет номера мастерской
+[PASS] BR-hotel-10          BRANCH: /hotel/: нет кнопки «Позвонить»
+[PASS] BR-hotel-11          BRANCH: /hotel/: нет кнопки «Как проехать» без ссылки
+[PASS] BR-hotel-12          CONTENT: /hotel/: формулировка «Стоянка грузовиков»
+[PASS] BR-hotel-13          CONTENT: /hotel/: формулировка «Мелкосрочный ремонт»
+[PASS] BR-hotel-14          CONTENT: /hotel/: нет «тёплой стоянки»
+
+--- Гостиница: нет выдуманных данных ---
+[PASS] HOTEL-/hotel/-hours  HOTEL: /hotel/: нет вымышленных часов работы
+[PASS] HOTEL-/hotel/-price  HOTEL: /hotel/: нет вымышленных цен
+[PASS] HOTEL-/hotel/-msgr   HOTEL: /hotel/: нет мессенджеров
+[PASS] HOTEL-/hotel/-amenity HOTEL: /hotel/: нет выдуманных удобств/гарантий/отзывов
+[PASS] HOTEL-/hotel/-addr   HOTEL: /hotel/: адрес «Угданский проезд, 76»
+[PASS] HOTEL-/hotel/-foreign HOTEL: /hotel/: нет адреса мастерской
+[PASS] HOTEL-/hotel/-tel    HOTEL: /hotel/: нет tel: и номера мастерской
+[PASS] HOTEL-/hotel/contacts/-hours HOTEL: /hotel/contacts/: нет вымышленных часов работы
+[PASS] HOTEL-/hotel/contacts/-price HOTEL: /hotel/contacts/: нет вымышленных цен
+[PASS] HOTEL-/hotel/contacts/-msgr HOTEL: /hotel/contacts/: нет мессенджеров
+[PASS] HOTEL-/hotel/contacts/-amenity HOTEL: /hotel/contacts/: нет выдуманных удобств/гарантий/отзывов
+[PASS] HOTEL-/hotel/contacts/-addr HOTEL: /hotel/contacts/: адрес «Угданский проезд, 76»
+[PASS] HOTEL-/hotel/contacts/-foreign HOTEL: /hotel/contacts/: нет адреса мастерской
+[PASS] HOTEL-/hotel/contacts/-tel HOTEL: /hotel/contacts/: нет tel: и номера мастерской
+[PASS] HOTEL-/hotel/rooms/-hours HOTEL: /hotel/rooms/: нет вымышленных часов работы
+[PASS] HOTEL-/hotel/rooms/-price HOTEL: /hotel/rooms/: нет вымышленных цен
+[PASS] HOTEL-/hotel/rooms/-msgr HOTEL: /hotel/rooms/: нет мессенджеров
+[PASS] HOTEL-/hotel/rooms/-amenity HOTEL: /hotel/rooms/: нет выдуманных удобств/гарантий/отзывов
+[PASS] HOTEL-/hotel/rooms/-addr HOTEL: /hotel/rooms/: адрес «Угданский проезд, 76»
+[PASS] HOTEL-/hotel/rooms/-foreign HOTEL: /hotel/rooms/: нет адреса мастерской
+[PASS] HOTEL-/hotel/rooms/-tel HOTEL: /hotel/rooms/: нет tel: и номера мастерской
+[PASS] HOTEL-/hotel/bath/-hours HOTEL: /hotel/bath/: нет вымышленных часов работы
+[PASS] HOTEL-/hotel/bath/-price HOTEL: /hotel/bath/: нет вымышленных цен
+[PASS] HOTEL-/hotel/bath/-msgr HOTEL: /hotel/bath/: нет мессенджеров
+[PASS] HOTEL-/hotel/bath/-amenity HOTEL: /hotel/bath/: нет выдуманных удобств/гарантий/отзывов
+[PASS] HOTEL-/hotel/bath/-addr HOTEL: /hotel/bath/: адрес «Угданский проезд, 76»
+[PASS] HOTEL-/hotel/bath/-foreign HOTEL: /hotel/bath/: нет адреса мастерской
+[PASS] HOTEL-/hotel/bath/-tel HOTEL: /hotel/bath/: нет tel: и номера мастерской
+[PASS] HOTEL-/hotel/truck-parking/-hours HOTEL: /hotel/truck-parking/: нет вымышленных часов работы
+[PASS] HOTEL-/hotel/truck-parking/-price HOTEL: /hotel/truck-parking/: нет вымышленных цен
+[PASS] HOTEL-/hotel/truck-parking/-msgr HOTEL: /hotel/truck-parking/: нет мессенджеров
+[PASS] HOTEL-/hotel/truck-parking/-amenity HOTEL: /hotel/truck-parking/: нет выдуманных удобств/гарантий/отзывов
+[PASS] HOTEL-/hotel/truck-parking/-addr HOTEL: /hotel/truck-parking/: адрес «Угданский проезд, 76»
+[PASS] HOTEL-/hotel/truck-parking/-foreign HOTEL: /hotel/truck-parking/: нет адреса мастерской
+[PASS] HOTEL-/hotel/truck-parking/-tel HOTEL: /hotel/truck-parking/: нет tel: и номера мастерской
+[PASS] HOTEL-/hotel/repairs/-hours HOTEL: /hotel/repairs/: нет вымышленных часов работы
+[PASS] HOTEL-/hotel/repairs/-price HOTEL: /hotel/repairs/: нет вымышленных цен
+[PASS] HOTEL-/hotel/repairs/-msgr HOTEL: /hotel/repairs/: нет мессенджеров
+[PASS] HOTEL-/hotel/repairs/-amenity HOTEL: /hotel/repairs/: нет выдуманных удобств/гарантий/отзывов
+[PASS] HOTEL-/hotel/repairs/-addr HOTEL: /hotel/repairs/: адрес «Угданский проезд, 76»
+[PASS] HOTEL-/hotel/repairs/-foreign HOTEL: /hotel/repairs/: нет адреса мастерской
+[PASS] HOTEL-/hotel/repairs/-tel HOTEL: /hotel/repairs/: нет tel: и номера мастерской
+
+--- Страницы услуг ---
+[PASS] SVC-workshop-machining-h1 SERVICE: /workshop/machining/: H1 содержит название услуги
+[PASS] SVC-workshop-machining-addr SERVICE: /workshop/machining/: адрес своей базы «Набережная, 40»
+[PASS] SVC-workshop-machining-foreign SERVICE: /workshop/machining/: нет адреса чужой базы
+[PASS] SVC-workshop-machining-back SERVICE: /workshop/machining/: ссылка назад в раздел /workshop/
+[PASS] SVC-workshop-machining-tel SERVICE: /workshop/machining/: tel:+79248081838
+[PASS] SVC-workshop-boring-welding-h1 SERVICE: /workshop/boring-welding/: H1 содержит название услуги
+[PASS] SVC-workshop-boring-welding-addr SERVICE: /workshop/boring-welding/: адрес своей базы «Набережная, 40»
+[PASS] SVC-workshop-boring-welding-foreign SERVICE: /workshop/boring-welding/: нет адреса чужой базы
+[PASS] SVC-workshop-boring-welding-back SERVICE: /workshop/boring-welding/: ссылка назад в раздел /workshop/
+[PASS] SVC-workshop-boring-welding-tel SERVICE: /workshop/boring-welding/: tel:+79248081838
+[PASS] SVC-workshop-welding-h1 SERVICE: /workshop/welding/: H1 содержит название услуги
+[PASS] SVC-workshop-welding-addr SERVICE: /workshop/welding/: адрес своей базы «Набережная, 40»
+[PASS] SVC-workshop-welding-foreign SERVICE: /workshop/welding/: нет адреса чужой базы
+[PASS] SVC-workshop-welding-back SERVICE: /workshop/welding/: ссылка назад в раздел /workshop/
+[PASS] SVC-workshop-welding-tel SERVICE: /workshop/welding/: tel:+79248081838
+[PASS] SVC-workshop-truck-tires-h1 SERVICE: /workshop/truck-tires/: H1 содержит название услуги
+[PASS] SVC-workshop-truck-tires-addr SERVICE: /workshop/truck-tires/: адрес своей базы «Набережная, 40»
+[PASS] SVC-workshop-truck-tires-foreign SERVICE: /workshop/truck-tires/: нет адреса чужой базы
+[PASS] SVC-workshop-truck-tires-back SERVICE: /workshop/truck-tires/: ссылка назад в раздел /workshop/
+[PASS] SVC-workshop-truck-tires-tel SERVICE: /workshop/truck-tires/: tel:+79248081838
+[PASS] SVC-hotel-rooms-h1   SERVICE: /hotel/rooms/: H1 содержит название услуги
+[PASS] SVC-hotel-rooms-addr SERVICE: /hotel/rooms/: адрес своей базы «Угданский проезд, 76»
+[PASS] SVC-hotel-rooms-foreign SERVICE: /hotel/rooms/: нет адреса чужой базы
+[PASS] SVC-hotel-rooms-back SERVICE: /hotel/rooms/: ссылка назад в раздел /hotel/
+[PASS] SVC-hotel-rooms-tel  SERVICE: /hotel/rooms/: нет tel: и номера мастерской
+[PASS] SVC-hotel-rooms-call SERVICE: /hotel/rooms/: нет кнопки «Позвонить»
+[PASS] SVC-hotel-bath-h1    SERVICE: /hotel/bath/: H1 содержит название услуги
+[PASS] SVC-hotel-bath-addr  SERVICE: /hotel/bath/: адрес своей базы «Угданский проезд, 76»
+[PASS] SVC-hotel-bath-foreign SERVICE: /hotel/bath/: нет адреса чужой базы
+[PASS] SVC-hotel-bath-back  SERVICE: /hotel/bath/: ссылка назад в раздел /hotel/
+[PASS] SVC-hotel-bath-tel   SERVICE: /hotel/bath/: нет tel: и номера мастерской
+[PASS] SVC-hotel-bath-call  SERVICE: /hotel/bath/: нет кнопки «Позвонить»
+[PASS] SVC-hotel-truck-parking-h1 SERVICE: /hotel/truck-parking/: H1 содержит название услуги
+[PASS] SVC-hotel-truck-parking-addr SERVICE: /hotel/truck-parking/: адрес своей базы «Угданский проезд, 76»
+[PASS] SVC-hotel-truck-parking-foreign SERVICE: /hotel/truck-parking/: нет адреса чужой базы
+[PASS] SVC-hotel-truck-parking-back SERVICE: /hotel/truck-parking/: ссылка назад в раздел /hotel/
+[PASS] SVC-hotel-truck-parking-tel SERVICE: /hotel/truck-parking/: нет tel: и номера мастерской
+[PASS] SVC-hotel-truck-parking-call SERVICE: /hotel/truck-parking/: нет кнопки «Позвонить»
+[PASS] SVC-hotel-repairs-h1 SERVICE: /hotel/repairs/: H1 содержит название услуги
+[PASS] SVC-hotel-repairs-addr SERVICE: /hotel/repairs/: адрес своей базы «Угданский проезд, 76»
+[PASS] SVC-hotel-repairs-foreign SERVICE: /hotel/repairs/: нет адреса чужой базы
+[PASS] SVC-hotel-repairs-back SERVICE: /hotel/repairs/: ссылка назад в раздел /hotel/
+[PASS] SVC-hotel-repairs-tel SERVICE: /hotel/repairs/: нет tel: и номера мастерской
+[PASS] SVC-hotel-repairs-call SERVICE: /hotel/repairs/: нет кнопки «Позвонить»
+
+--- Мастерская: advisory-проверки ---
+[PASS] WKS-/workshop/-hours WORKSHOP: /workshop/: нет вымышленных часов работы
+[PASS] WKS-/workshop/-price WORKSHOP: /workshop/: нет вымышленных цен
+[PASS] WKS-/workshop/-msgr  WORKSHOP: /workshop/: нет мессенджеров
+[PASS] WKS-/workshop/-route WORKSHOP: /workshop/: нет кнопки «Как проехать» без ссылки
+[PASS] WKS-/workshop/contacts/-hours WORKSHOP: /workshop/contacts/: нет вымышленных часов работы
+[PASS] WKS-/workshop/contacts/-price WORKSHOP: /workshop/contacts/: нет вымышленных цен
+[PASS] WKS-/workshop/contacts/-msgr WORKSHOP: /workshop/contacts/: нет мессенджеров
+[PASS] WKS-/workshop/contacts/-route WORKSHOP: /workshop/contacts/: нет кнопки «Как проехать» без ссылки
+[PASS] WKS-/workshop/machining/-hours WORKSHOP: /workshop/machining/: нет вымышленных часов работы
+[PASS] WKS-/workshop/machining/-price WORKSHOP: /workshop/machining/: нет вымышленных цен
+[PASS] WKS-/workshop/machining/-msgr WORKSHOP: /workshop/machining/: нет мессенджеров
+[PASS] WKS-/workshop/machining/-route WORKSHOP: /workshop/machining/: нет кнопки «Как проехать» без ссылки
+[PASS] WKS-/workshop/boring-welding/-hours WORKSHOP: /workshop/boring-welding/: нет вымышленных часов работы
+[PASS] WKS-/workshop/boring-welding/-price WORKSHOP: /workshop/boring-welding/: нет вымышленных цен
+[PASS] WKS-/workshop/boring-welding/-msgr WORKSHOP: /workshop/boring-welding/: нет мессенджеров
+[PASS] WKS-/workshop/boring-welding/-route WORKSHOP: /workshop/boring-welding/: нет кнопки «Как проехать» без ссылки
+[PASS] WKS-/workshop/welding/-hours WORKSHOP: /workshop/welding/: нет вымышленных часов работы
+[PASS] WKS-/workshop/welding/-price WORKSHOP: /workshop/welding/: нет вымышленных цен
+[PASS] WKS-/workshop/welding/-msgr WORKSHOP: /workshop/welding/: нет мессенджеров
+[PASS] WKS-/workshop/welding/-route WORKSHOP: /workshop/welding/: нет кнопки «Как проехать» без ссылки
+[PASS] WKS-/workshop/truck-tires/-hours WORKSHOP: /workshop/truck-tires/: нет вымышленных часов работы
+[PASS] WKS-/workshop/truck-tires/-price WORKSHOP: /workshop/truck-tires/: нет вымышленных цен
+[PASS] WKS-/workshop/truck-tires/-msgr WORKSHOP: /workshop/truck-tires/: нет мессенджеров
+[PASS] WKS-/workshop/truck-tires/-route WORKSHOP: /workshop/truck-tires/: нет кнопки «Как проехать» без ссылки
+
+--- Черновики ---
+[PASS] DRF-01               DRAFT: Прямой URL черновика /workshop/surface-grinding/ отдаёт 404
+[PASS] DRF-02               DRAFT: Черновик отсутствует в HTML /workshop/ (slug)
+[PASS] DRF-03               DRAFT: Черновик отсутствует в списке услуг /workshop/ (название)
+[PASS] DRF-04               DRAFT: Черновик не упоминается ни на одной публичной странице
+[PASS] DRF-05               DRAFT: В БД есть хотя бы один черновик для проверки
+[PASS] DRF-06-workshop-surface-grinding DRAFT: Черновик /workshop/surface-grinding/ отдаёт 404
+
+--- Маршрутизация чужой базы ---
+[PASS] X-01                 ROUTING: /hotel/machining/ отдаёт 404
+[PASS] X-02                 ROUTING: /workshop/rooms/ отдаёт 404
+[PASS] X-03                 ROUTING: Услуга чужой базы нигде не открывается
+
+--- Страницы контактов ---
+[PASS] CONTACTS-workshop-01 CONTACTS: /workshop/contacts/: ответ 200
+[PASS] CONTACTS-workshop-02 CONTACTS: /workshop/contacts/: адрес «Набережная, 40»
+[PASS] CONTACTS-workshop-03 CONTACTS: /workshop/contacts/: ссылка назад в раздел /workshop/
+[PASS] CONTACTS-workshop-04 CONTACTS: /workshop/contacts/: нет адреса чужой базы
+[PASS] CONTACTS-workshop-05 CONTACTS: /workshop/contacts/: tel:+79248081838
+[PASS] CONTACTS-workshop-06 CONTACTS: /workshop/contacts/: читаемый номер в тексте
+[PASS] CONTACTS-hotel-01    CONTACTS: /hotel/contacts/: ответ 200
+[PASS] CONTACTS-hotel-02    CONTACTS: /hotel/contacts/: адрес «Угданский проезд, 76»
+[PASS] CONTACTS-hotel-03    CONTACTS: /hotel/contacts/: ссылка назад в раздел /hotel/
+[PASS] CONTACTS-hotel-04    CONTACTS: /hotel/contacts/: нет адреса чужой базы
+[PASS] CONTACTS-hotel-07    CONTACTS: /hotel/contacts/: нет tel:
+[PASS] CONTACTS-hotel-08    CONTACTS: /hotel/contacts/: нет номера мастерской
+[PASS] CONTACTS-hotel-09    CONTACTS: /hotel/contacts/: нет кнопки «Позвонить»
+[PASS] CONTACTS-10          CONTACTS: /unknown/contacts/ отдаёт 404
+
+--- robots.txt и sitemap.xml ---
+[PASS] ROBOTS-01            ROBOTS: GET /robots.txt -> 200
+[PASS] ROBOTS-02            ROBOTS: /robots.txt: Content-Type text/plain
+[PASS] ROBOTS-03            ROBOTS: /robots.txt: User-agent: *
+[PASS] ROBOTS-04            ROBOTS: /robots.txt: закрыт только /admin/
+[PASS] ROBOTS-05            ROBOTS: /robots.txt: Sitemap абсолютный с хостом и портом 8088
+[PASS] SITEMAP-01           SITEMAP: GET /sitemap.xml -> 200
+[PASS] SITEMAP-02           SITEMAP: /sitemap.xml: Content-Type XML
+[PASS] SITEMAP-03           SITEMAP: sitemap.xml: ровно 13 <loc>
+[PASS] SITEMAP-04           SITEMAP: sitemap.xml: ожидаемый набор опубликованных адресов
+[PASS] SITEMAP-05           SITEMAP: sitemap.xml: нет черновика surface-grinding
+[PASS] SITEMAP-06           SITEMAP: sitemap.xml: все loc абсолютные с хостом и портом 8088
+[PASS] SITEMAP-07           SITEMAP: sitemap.xml: адреса не дублируются
+[PASS] SITEMAP-08           SITEMAP: sitemap.xml: ни один черновик из БД не попал в карту
+
+--- Админка ---
+[PASS] ADM-01               ADMIN: Branch зарегистрирован в админке
+[PASS] ADM-02               ADMIN: Service зарегистрирован в админке
+[PASS] ADM-03               ADMIN: admin:website_branch_changelist резолвится
+[PASS] ADM-04               ADMIN: admin:website_service_changelist резолвится
+[PASS] ADM-05               ADMIN: /admin/login/ доступен (200)
+[PASS] ADM-06               ADMIN: /admin/login/ содержит форму входа
+[PASS] ADM-07               ADMIN: /admin/ требует авторизации (302 на login)
+
+--- Наблюдения ---
+[PASS] OBS-01               OBSERVE: Корневой index.html (макет) не отдаётся Django
+
+--- Живой HTTP: http://192.168.1.225:8088 ---
+[PASS] LIVE-00              LIVE: Базовый URL живой проверки
+[PASS] LIVE-HTTP-/          LIVE: http://192.168.1.225:8088/: 200
+[PASS] LIVE-HTTP-/workshop/ LIVE: http://192.168.1.225:8088/workshop/: 200
+[PASS] LIVE-HTTP-/hotel/    LIVE: http://192.168.1.225:8088/hotel/: 200
+[PASS] LIVE-HTTP-/workshop/contacts/ LIVE: http://192.168.1.225:8088/workshop/contacts/: 200
+[PASS] LIVE-HTTP-/hotel/contacts/ LIVE: http://192.168.1.225:8088/hotel/contacts/: 200
+[PASS] LIVE-HTTP-/workshop/machining/ LIVE: http://192.168.1.225:8088/workshop/machining/: 200
+[PASS] LIVE-HTTP-/workshop/boring-welding/ LIVE: http://192.168.1.225:8088/workshop/boring-welding/: 200
+[PASS] LIVE-HTTP-/workshop/welding/ LIVE: http://192.168.1.225:8088/workshop/welding/: 200
+[PASS] LIVE-HTTP-/workshop/truck-tires/ LIVE: http://192.168.1.225:8088/workshop/truck-tires/: 200
+[PASS] LIVE-HTTP-/hotel/rooms/ LIVE: http://192.168.1.225:8088/hotel/rooms/: 200
+[PASS] LIVE-HTTP-/hotel/bath/ LIVE: http://192.168.1.225:8088/hotel/bath/: 200
+[PASS] LIVE-HTTP-/hotel/truck-parking/ LIVE: http://192.168.1.225:8088/hotel/truck-parking/: 200
+[PASS] LIVE-HTTP-/hotel/repairs/ LIVE: http://192.168.1.225:8088/hotel/repairs/: 200
+[PASS] LIVE-HTTP-/robots.txt LIVE: http://192.168.1.225:8088/robots.txt: 200
+[PASS] LIVE-HTTP-/sitemap.xml LIVE: http://192.168.1.225:8088/sitemap.xml: 200
+[PASS] LIVE-HTTP-/admin/login/ LIVE: http://192.168.1.225:8088/admin/login/: 200
+[PASS] LIVE-404-/hotel/boring-welding/ LIVE: http://192.168.1.225:8088/hotel/boring-welding/: 404
+[PASS] LIVE-404-/hotel/machining/ LIVE: http://192.168.1.225:8088/hotel/machining/: 404
+[PASS] LIVE-404-/hotel/truck-tires/ LIVE: http://192.168.1.225:8088/hotel/truck-tires/: 404
+[PASS] LIVE-404-/hotel/welding/ LIVE: http://192.168.1.225:8088/hotel/welding/: 404
+[PASS] LIVE-404-/workshop/bath/ LIVE: http://192.168.1.225:8088/workshop/bath/: 404
+[PASS] LIVE-404-/workshop/repairs/ LIVE: http://192.168.1.225:8088/workshop/repairs/: 404
+[PASS] LIVE-404-/workshop/rooms/ LIVE: http://192.168.1.225:8088/workshop/rooms/: 404
+[PASS] LIVE-404-/workshop/surface-grinding/ LIVE: http://192.168.1.225:8088/workshop/surface-grinding/: 404
+[PASS] LIVE-404-/workshop/truck-parking/ LIVE: http://192.168.1.225:8088/workshop/truck-parking/: 404
+[PASS] LIVE-CONTACTS-workshop-01 LIVE: /workshop/contacts/: ответ 200
+[PASS] LIVE-CONTACTS-workshop-02 LIVE: /workshop/contacts/: адрес «Набережная, 40»
+[PASS] LIVE-CONTACTS-workshop-03 LIVE: /workshop/contacts/: нет адреса чужой базы
+[PASS] LIVE-CONTACTS-workshop-04 LIVE: /workshop/contacts/: tel:+79248081838
+[PASS] LIVE-CONTACTS-hotel-01 LIVE: /hotel/contacts/: ответ 200
+[PASS] LIVE-CONTACTS-hotel-02 LIVE: /hotel/contacts/: адрес «Угданский проезд, 76»
+[PASS] LIVE-CONTACTS-hotel-03 LIVE: /hotel/contacts/: нет адреса чужой базы
+[PASS] LIVE-CONTACTS-hotel-05 LIVE: /hotel/contacts/: нет tel: и номера мастерской
+[PASS] LIVE-ROBOTS-01       LIVE: live robots.txt: text/plain
+[PASS] LIVE-ROBOTS-02       LIVE: live robots.txt: Disallow: /admin/
+[PASS] LIVE-ROBOTS-03       LIVE: live robots.txt: Sitemap = http://192.168.1.225:8088/sitemap.xml
+[PASS] LIVE-SITEMAP-01      LIVE: live sitemap.xml: XML
+[PASS] LIVE-SITEMAP-02      LIVE: live sitemap.xml: ровно 13 <loc>
+[PASS] LIVE-SITEMAP-03      LIVE: live sitemap.xml: ожидаемый набор адресов
+[PASS] LIVE-SITEMAP-04      LIVE: live sitemap.xml: нет черновика
+[PASS] LIVE-HOME-01         LIVE: live /: две карточки с адресами
+[PASS] LIVE-WORKSHOP-TEL    LIVE: live /workshop/: tel:+79248081838
+[PASS] LIVE-HOTEL-TEL       LIVE: live /hotel/: нет tel:
+
+==============================================================================
+ИТОГО проверок: 422 | PASS=421 FAIL=0 WARN=1
+
+ПРЕДУПРЕЖДЕНИЯ (не влияют на код выхода без --strict):
+  - SEC-02 (SECRETS): Для production SECRET_KEY берётся из окружения
+    DevStand использует dev-заглушку; для production задать DJANGO_SECRET_KEY
+
+РЕЗУЛЬТАТ: PASS

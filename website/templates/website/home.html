@@ -1,0 +1,21 @@
+{% extends "website/base.html" %}
+
+{% block title %}Горизонт — выберите направление{% endblock %}
+
+{% block content %}
+  <h1>Чем можем помочь?</h1>
+
+  <ul class="branch-cards">
+    {% for branch in branches %}
+      <li class="branch-cards__item">
+        <a class="branch-card" href="{{ branch.get_absolute_url }}">
+          <h2 class="branch-card__title">{{ branch.title }}</h2>
+          {% if branch.card_caption %}
+            <p class="branch-card__caption">{{ branch.card_caption }}</p>
+          {% endif %}
+          <p class="branch-card__address">{{ branch.address }}</p>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

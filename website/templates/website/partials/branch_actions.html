@@ -1,0 +1,10 @@
+{% if branch.phone or branch.route_url %}
+  <div class="branch-actions">
+    {% if branch.phone %}
+      <a class="branch-actions__call" href="{{ branch.phone_href }}">Позвонить</a>
+    {% endif %}
+    {% if branch.route_url %}
+      <a class="branch-actions__route" href="{{ branch.route_url }}" rel="noopener">Как проехать</a>
+    {% endif %}
+  </div>
+{% endif %}
